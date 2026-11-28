@@ -158,6 +158,7 @@
     position: fixed;
     top: 56px;
     bottom: 0;
+    height: auto;
     left: 0;
     width: min(82vw, 300px) !important;
     min-width: 0 !important;
@@ -177,10 +178,18 @@
 
   .chat-history {
     padding: 8px;
+    min-height: 0;
   }
 
   .new-chat-button {
     width: calc(100% - 24px);
+    max-width: none;
+    flex-shrink: 0;
+    margin-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .three-dots {
+    opacity: 1;
   }
 }
 
