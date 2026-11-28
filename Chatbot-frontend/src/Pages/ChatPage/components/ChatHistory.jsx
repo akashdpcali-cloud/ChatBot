@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import api from '../../../api/axios'
 import './ChatHistory.css'
 
-function ChatHistory({ width, activeChatId, setActiveChatId, setMessages, onNewChat, onTitleUpdate }) {
+function ChatHistory({ width, activeChatId, setActiveChatId, setMessages, onNewChat, onTitleUpdate, isOpen, onClose }) {
   const [chats, setChats] = useState([])
   const [loading, setLoading] = useState(true)
   const [menuOpenId, setMenuOpenId] = useState(null)
@@ -54,6 +54,7 @@ function ChatHistory({ width, activeChatId, setActiveChatId, setMessages, onNewC
     if (menuOpenId || renamingId) return
     setActiveChatId(chatId)
     setMessages([])
+    if (onClose) onClose()
     try {
       const { data } = await api.get(`/chats/${chatId}/messages`)
       setMessages(data)
@@ -101,6 +102,7 @@ function ChatHistory({ width, activeChatId, setActiveChatId, setMessages, onNewC
       setChats((prev) => [data, ...prev])
       setActiveChatId(data.id)
       setMessages([])
+      if (onClose) onClose()
     } catch (err) {
       console.error('Failed to create chat:', err)
     }
@@ -114,7 +116,7 @@ function ChatHistory({ width, activeChatId, setActiveChatId, setMessages, onNewC
   }
 
   return (
-    <div className="left-chat-history" style={{ width: `${width}px`, minWidth: `${width}px` }}>
+    <div className={`left-chat-history ${isOpen ? 'open' : ''}`} style={{ width: `${width}px`, minWidth: `${width}px` }}>
       <div className="chat-history-header">Chat History</div>
       <div className="chat-history">
         {loading && <div className="chat-status">Loading...</div>}

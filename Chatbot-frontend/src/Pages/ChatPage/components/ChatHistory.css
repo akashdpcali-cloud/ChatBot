@@ -153,3 +153,34 @@
   position: relative;
 }
 
+@media (max-width: 768px) {
+  .left-chat-history {
+    position: fixed;
+    top: 56px;
+    bottom: 0;
+    left: 0;
+    width: min(82vw, 300px) !important;
+    min-width: 0 !important;
+    z-index: 200;
+    transform: translateX(-100%);
+    transition: transform 0.24s ease;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .left-chat-history.open {
+    transform: translateX(0);
+  }
+
+  .chat-history-header {
+    padding: 14px 16px;
+  }
+
+  .chat-history {
+    padding: 8px;
+  }
+
+  .new-chat-button {
+    width: calc(100% - 24px);
+  }
+}
+

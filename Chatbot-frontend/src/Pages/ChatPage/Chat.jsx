@@ -8,6 +8,7 @@ function Chat() {
   const [historyWidth, setHistoryWidth] = useState(260)
   const [messages, setMessages] = useState([])
   const [activeChatId, setActiveChatId] = useState(null)
+  const [historyOpen, setHistoryOpen] = useState(false)
   const isResizing = useRef(false)
   const refreshChats = useRef(null)
   const updateTitle = useRef(null)
@@ -33,9 +34,18 @@ function Chat() {
 
   return (
     <div className="chat-page">
-      <Header />
+      <Header onMenuClick={() => setHistoryOpen((open) => !open)} />
       <div className="main-section">
+        {historyOpen && (
+          <button
+            className="history-overlay"
+            aria-label="Close chat history"
+            onClick={() => setHistoryOpen(false)}
+          />
+        )}
         <ChatHistory
+          isOpen={historyOpen}
+          onClose={() => setHistoryOpen(false)}
           width={historyWidth}
           activeChatId={activeChatId}
           setActiveChatId={setActiveChatId}

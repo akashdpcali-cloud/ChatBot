@@ -171,3 +171,68 @@
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+@media (max-width: 768px) {
+  .conversation {
+    padding: 16px 12px;
+    gap: 14px;
+  }
+
+  .user .message,
+  .bot .message {
+    max-width: calc(100% - 48px);
+    font-size: 15px;
+  }
+
+  .profile-pic-div {
+    width: 36px;
+    height: 36px;
+  }
+
+  .welcome-message {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .image-wrapper,
+  .generated-image,
+  .image-skeleton {
+    max-width: 100%;
+  }
+
+  .image-skeleton {
+    width: 100%;
+    height: min(300px, 55vw);
+  }
+
+  .code-canvas {
+    max-width: 100%;
+  }
+
+  .code-canvas pre,
+  .code-canvas code {
+    white-space: pre-wrap !important;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 420px) {
+  .conversation {
+    padding-inline: 8px;
+  }
+
+  .user,
+  .bot {
+    gap: 6px;
+  }
+
+  .profile-pic-div {
+    width: 30px;
+    height: 30px;
+  }
+
+  .user .message,
+  .bot .message {
+    max-width: calc(100% - 36px);
+  }
+}

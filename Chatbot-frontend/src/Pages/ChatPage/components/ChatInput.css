@@ -43,3 +43,39 @@
   width: 100px;
   height: 48px;
 }
+
+@media (max-width: 768px) {
+  .chat-input {
+    gap: 6px;
+    padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .chat-input input {
+    min-width: 0;
+    height: 44px;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+
+  .gen-button,
+  .ask-button {
+    height: 44px;
+    width: 52px;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .ask-button {
+    width: 64px;
+  }
+}
+
+@media (max-width: 360px) {
+  .gen-button {
+    width: 46px;
+  }
+
+  .ask-button {
+    width: 54px;
+  }
+}

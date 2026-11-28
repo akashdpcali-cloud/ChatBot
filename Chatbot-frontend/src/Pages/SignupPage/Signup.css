@@ -115,3 +115,17 @@ button:hover {
   font-size: 13px;
   text-align: center;
 }
+
+@media (max-width: 480px) {
+  .signup-page {
+    min-height: 100dvh;
+    height: auto;
+    padding: 16px;
+  }
+
+  .signup-page .main-div {
+    width: 100%;
+    max-width: 360px;
+    padding: 28px 20px;
+  }
+}

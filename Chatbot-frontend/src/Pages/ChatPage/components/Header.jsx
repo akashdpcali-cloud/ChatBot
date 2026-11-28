@@ -4,7 +4,7 @@ import api from '../../../api/axios'
 import UpgradeModal from './UpgradeModal'
 import './Header.css'
 
-function Header() {
+function Header({ onMenuClick }) {
   const [hovered, setHovered] = useState(false)
   const [pinned, setPinned] = useState(false)
   const [user, setUser] = useState({ username: '', email: '' })
@@ -50,6 +50,11 @@ function Header() {
   return (
     <>
       <header className="header">
+        {onMenuClick && (
+          <button className="history-toggle" type="button" aria-label="Open chat history" onClick={onMenuClick}>
+            ☰
+          </button>
+        )}
         <div
           className="left-section"
           ref={detailsRef}
